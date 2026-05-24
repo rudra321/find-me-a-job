@@ -1,0 +1,47 @@
+# Example profile: senior engineer (5-9 YOE)
+# Save this as scout.config.yaml at your project root, edit, run any scout command.
+
+user:
+  name: Jordan Senior
+  email: jordan@example.com
+  github: jsenior
+  linkedin: jordan-senior
+  yoe: 7
+  level: senior
+
+target:
+  titles:
+    - Senior Software Engineer
+    - SSE
+    - Tech Lead
+    - Staff Engineer
+    - Senior Backend Engineer
+    - Senior Platform Engineer
+  domains:
+    - distributed systems
+    - kubernetes
+    - rust
+    - go
+    - postgres
+    - aws
+  locations:
+    - remote
+    - sf
+    - new york
+
+# Hard-skip companies (never surface - even great roles)
+skip_companies: []
+
+# Stretch-up companies (you're shooting for principal/distinguished at these but most JDs are "12+")
+anti_target_companies: []
+
+llm:
+  scoring: heuristic
+  provider: groq
+
+weights: {}
+
+paths:
+  profile_dir: ./profile
+  db_dir: ./db
+  apply_dir: ./apply

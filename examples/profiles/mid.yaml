@@ -1,0 +1,57 @@
+# Example profile: mid-level engineer (2-5 YOE)
+# Save this as scout.config.yaml at your project root, edit, run any scout command.
+
+user:
+  name: Sam Midlevel
+  email: sam@example.com
+  github: sammid
+  linkedin: sam-midlevel
+  yoe: 3
+  level: mid
+
+target:
+  titles:
+    - Software Engineer
+    - SDE-2
+    - Mid-level Engineer
+    - Founding Engineer
+    - Product Engineer
+    - Full-stack Engineer
+  domains:
+    - typescript
+    - python
+    - postgres
+    - llm
+    - api
+  locations:
+    - remote
+
+# As a 3-YOE engineer, top-tier AI labs hire 5-10+ even when JDs say "3+".
+# Putting them in anti_target_companies soft-penalizes them in scoring; they still appear.
+# Put them in skip_companies if you want them completely hidden.
+skip_companies: []
+
+anti_target_companies:
+  - anthropic
+  - openai
+  - perplexity
+  - mistral
+  - cohere
+  - vercel
+  - linear
+  - supabase
+  - cursor
+  - stripe
+  - figma
+  - notion
+
+llm:
+  scoring: heuristic
+  provider: groq
+
+weights: {}
+
+paths:
+  profile_dir: ./profile
+  db_dir: ./db
+  apply_dir: ./apply

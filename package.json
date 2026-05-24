@@ -1,0 +1,48 @@
+{
+  "name": "find-me-a-job",
+  "version": "0.1.0",
+  "description": "A daily job-search agent. Polls 7+ sources (Greenhouse / Lever / Ashby / HN / Reddit / RSS / YC), scores against your profile, drafts cover letters & cold emails, all in a clickable HTML queue. Zero ghost jobs.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "scout": "src/index.ts"
+  },
+  "scripts": {
+    "scout": "tsx src/index.ts",
+    "init": "tsx src/index.ts init",
+    "daily": "tsx src/index.ts daily",
+    "queue": "tsx src/index.ts queue",
+    "server": "tsx src/index.ts server",
+    "build": "tsc -p ."
+  },
+  "keywords": [
+    "job-search",
+    "cli",
+    "ats",
+    "greenhouse",
+    "lever",
+    "ashby",
+    "ycombinator",
+    "hacker-news-hiring",
+    "cold-email",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0",
+    "dotenv": "^16.4.0",
+    "undici": "^6.20.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

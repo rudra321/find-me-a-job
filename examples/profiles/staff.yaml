@@ -1,0 +1,44 @@
+# Example profile: staff / principal engineer (8+ YOE)
+# Save this as scout.config.yaml at your project root, edit, run any scout command.
+
+user:
+  name: Pat Staff
+  email: pat@example.com
+  github: patstaff
+  linkedin: pat-staff
+  yoe: 10
+  level: staff
+
+target:
+  titles:
+    - Staff Engineer
+    - Principal Engineer
+    - Distinguished Engineer
+    - Architect
+    - Tech Lead
+    - Head of Platform
+  domains:
+    - distributed systems
+    - infrastructure
+    - platform
+    - reliability
+    - security
+  locations:
+    - remote
+
+# At staff+, you'll see lots of mid-level postings - these auto-penalize via the staff preset.
+skip_companies: []
+anti_target_companies: []
+
+llm:
+  scoring: heuristic
+  provider: groq
+
+# Example weight override: bump the founding-engineer signal even higher
+weights:
+  staff-fit: 22
+
+paths:
+  profile_dir: ./profile
+  db_dir: ./db
+  apply_dir: ./apply

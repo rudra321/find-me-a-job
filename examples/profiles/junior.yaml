@@ -1,0 +1,48 @@
+# Example profile: junior engineer (0-2 YOE, new grad)
+# Save this as scout.config.yaml at your project root, edit, run any scout command.
+
+user:
+  name: Alex Junior
+  email: alex@example.com
+  github: alexjr
+  linkedin: alex-junior
+  yoe: 1
+  level: junior
+
+target:
+  titles:
+    - Junior Software Engineer
+    - SDE-1
+    - Associate Engineer
+    - New Grad
+    - Graduate Engineer
+  domains:
+    - typescript
+    - react
+    - node
+  locations:
+    - remote
+    - berlin
+    - london
+
+# Companies to NEVER surface (hard skip, fit=no, hidden)
+skip_companies: []
+
+# Companies you're stretching to (soft penalty - visible but deprioritized)
+anti_target_companies:
+  # As a junior, large-org senior roles aren't realistic - list any you want deprioritized
+  - google
+  - meta
+  - apple
+
+llm:
+  scoring: heuristic    # free, no key needed
+  provider: groq        # free tier - get a key at https://console.groq.com
+
+# Per-tag weight overrides (advanced - leave empty to use the junior preset)
+weights: {}
+
+paths:
+  profile_dir: ./profile
+  db_dir: ./db
+  apply_dir: ./apply
