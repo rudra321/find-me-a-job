@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "bin": {
-    "scout": "src/index.ts"
+    "scout": "bin/scout.mjs"
   },
   "scripts": {
     "scout": "tsx src/index.ts",

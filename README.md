@@ -20,6 +20,8 @@ A daily job-search agent. Polls 7+ sources, scores against your profile, drafts 
 
 LinkedIn and Indeed are 90% ghost listings. The good roles live on company ATS pages and founder-posted threads (HN, YC, Reddit). Scout pulls from where the real jobs are and scores them against *your* profile - your YOE, your stack, the companies you're avoiding - so the daily output is roles you can actually win.
 
+I built this while job-hunting. It's the tool I wished existed.
+
 ## What you get
 
 - **7 free sources, no scraping**: Greenhouse / Lever / Ashby (the ATS APIs cover ~60% of YC startups), HN's monthly hiring thread, YC's job board, Reddit hiring subreddits, WeWorkRemotely / Remote OK / Himalayas RSS.
@@ -33,43 +35,33 @@ LinkedIn and Indeed are 90% ghost listings. The good roles live on company ATS p
 ## Install
 
 ```bash
-git clone https://github.com/rudra321/find-me-a-job.git
-cd find-me-a-job
+git clone https://github.com/rudra321/find-me-a-job.git scout
+cd scout
 npm install
+npm link             # makes `scout` available globally
 ```
 
-(npm package coming soon; for now it's a clone-and-run.)
+Requires Node >= 20. (npm package coming soon.)
 
 ## Quickstart
 
 ```bash
-# In the directory where you want your job search to live
+# Create a directory for your job search (separate from the scout repo)
 mkdir ~/my-job-search && cd ~/my-job-search
 
-# Run the wizard - scaffolds scout.config.yaml + profile/ + db/
-node /path/to/find-me-a-job/src/index.ts init
+# Scaffold scout.config.yaml + profile/ + db/
+scout init
 
-# Edit your profile
+# Fill in your profile
 $EDITOR profile/resume.md          # paste your resume
 $EDITOR profile/positioning.md     # how you frame yourself
 
-# Add your free Groq key (or Gemini, or Anthropic)
+# Add a free Groq key (or Gemini, or Anthropic)
 echo "GROQ_API_KEY=gsk_..." >> .env
 
-# Find jobs and queue them
-node /path/to/find-me-a-job/src/index.ts daily
-
-# Open the clickable queue
-node /path/to/find-me-a-job/src/index.ts server
-# → http://localhost:3737
-```
-
-Or alias it:
-```bash
-alias scout='node /path/to/find-me-a-job/src/index.ts'
-scout init
+# Find jobs and open the queue
 scout daily
-scout server
+scout server                        # → http://localhost:3737
 ```
 
 ## Configuration
